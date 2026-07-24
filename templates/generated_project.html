@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>AI Generated Project</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/generated_project.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="card">
+
+        <h1>{{ recommended.project_name }}</h1>
+
+        <div class="info">
+
+            <span>⭐ {{ recommended.difficulty }}</span>
+
+            <span>⏱ {{ recommended.estimated_time }}</span>
+
+            <span>📊 {{ recommended.compatibility }}</span>
+
+        </div>
+
+        <h2>Aim</h2>
+        <p>{{ recommended.aim }}</p>
+        <form action="/project-details" method="POST">
+
+    <input
+        type="hidden"
+        name="project_name"
+        value="{{ recommended.project_name }}">
+
+    <input
+        type="hidden"
+        name="selected_components"
+        value="{{ selected_components }}">
+
+    <button type="submit">
+        View Full Details
+    </button>
+
+</form>
+
+    </div>
+    <h2>✨ Other Projects You Can Build</h2>
+
+<div class="alternatives">
+
+{% for project in alternatives %}
+
+<div class="alt-card">
+
+    <h3>{{ project.project_name }}</h3>
+
+    <p><b>Difficulty:</b> {{ project.difficulty }}</p>
+
+    <p><b>Time:</b> {{ project.estimated_time }}</p>
+
+    <p><b>Compatibility:</b> {{ project.compatibility }}</p>
+
+    <p>{{ project.reason }}</p>
+    <form action="/project-details" method="POST">
+
+    <input
+        type="hidden"
+        name="project_name"
+        value="{{ project.project_name }}">
+
+   <input
+    type="hidden"
+    name="selected_components"
+    value="{{ selected_components }}">
+
+    <button type="submit">
+        View Details
+    </button>
+
+</form>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+</div>
+
+</body>
+</html>

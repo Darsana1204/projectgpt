@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block title %}
+Projects
+{% endblock %}
+
+{% block content %}
+
+<section class="projects-page">
+
+    <h1>🚀 Project Library</h1>
+
+    <div class="project-grid">
+
+        {% for project in projects %}
+
+        <div class="project-card">
+
+            <img src="{{ url_for('static', filename='images/projects/' + project.image) }}">
+
+            <h2>{{ project.name }}</h2>
+
+            <p>{{ project.difficulty }}</p>
+
+            <p>{{ project.time }}</p>
+
+            <a href="/project/{{ project.id }}">
+                View Project
+            </a>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block title %}
+Recommendations
+{% endblock %}
+
+{% block content %}
+
+<section class="components-page">
+
+<h1>Recommended Projects</h1>
+
+{% for item in matches %}
+
+<div class="component-card">
+
+    <h2>{{ item.project.name }}</h2>
+
+    <p>
+        Match :
+        {{ item.match }}%
+    </p>
+
+    <p>
+        Difficulty :
+        {{ item.project.difficulty }}
+    </p>
+
+    <p>
+        Time :
+        {{ item.project.time }}
+    </p>
+
+    <p>
+
+        Missing Components
+
+    </p>
+
+    <ul>
+
+        {% for c in item.missing %}
+
+        <li>{{ c }}</li>
+
+        {% endfor %}
+
+    </ul>
+
+</div>
+
+<br>
+
+{% endfor %}
+
+</section>
+
+{% endblock %}

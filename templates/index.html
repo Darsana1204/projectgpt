@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block title %}
+Project GPT
+{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+
+    <h1>Turn Components into Projects.</h1>
+
+    <p>
+        Discover electronics projects using the components you already own.
+    </p>
+
+    <div class="hero-buttons">
+
+        <button class="hero-btn green-btn"
+                onclick="window.location.href='/components'">
+            🧩 Select Components
+        </button>
+
+        <button class="hero-btn yellow-btn"
+                onclick="window.location.href='/components'">
+            📷 Scan Components
+        </button>
+
+    </div>
+
+</section>
+
+{% endblock %}

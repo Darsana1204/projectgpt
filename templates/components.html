@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+
+{% block title %}
+Components
+{% endblock %}
+
+{% block content %}
+
+<section class="components-page">
+
+    <h1>🔧 Components Library</h1>
+
+    <p>Select the components you already have.</p>
+
+    <input
+    type="text"
+    id="componentSearch"
+    placeholder="🔍 Search Components..."
+    class="search-box"
+    >
+
+    <form action="/generate" method="POST">
+
+        <div class="component-grid">
+
+            {% for component in components %}
+
+            <input
+                type="checkbox"
+                id="component{{ component.id }}"
+                class="component-checkbox"
+                name="components"
+                value="{{ component.name }}"
+                hidden
+            >
+
+            <label
+    class="component-card"
+    for="component{{ component.id }}"
+    data-name="{{ component.name|lower }}"
+    data-category="{{ component.category|lower }}"
+>
+
+                <div class="check-icon">+</div>
+
+                <img src="{{ url_for('static', filename='images/components/' + component.image) }}">
+
+                <h3>{{ component.name }}</h3>
+
+                <p>{{ component.category }}</p>
+
+                <small>
+                    Used in {{ component.projects }} Projects
+                </small>
+
+            </label>
+
+            {% endfor %}
+
+        </div>
+
+        <button type="submit" class="find-btn">
+    ✨ Generate Project with AI
+        </button>
+
+    </form>
+
+</section>
+
+<script>
+const searchBox = document.getElementById("componentSearch");
+const cards = document.querySelectorAll(".component-card");
+
+searchBox.addEventListener("keyup", function () {
+
+    const search = this.value.toLowerCase().trim();
+
+    cards.forEach(card => {
+
+        const name = card.dataset.name;
+        const category = card.dataset.category;
+
+        if (name.includes(search) || category.includes(search)) {
+            card.style.display = "";
+        } else {
+            card.style.display = "none";
+        }
+
+    });
+
+});
+</script>
+
+
+{% endblock %}

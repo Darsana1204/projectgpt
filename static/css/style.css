@@ -1,0 +1,384 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+
+    font-family:'Inter',sans-serif;
+    background:#1F2937;
+    color:#F9FAFB;
+
+}
+
+
+nav{
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    padding:20px 8%;
+
+    background:#111827;
+
+}
+
+.logo{
+
+    font-size:28px;
+
+    font-weight:700;
+
+    color:#2ECC71;
+
+}
+
+nav ul{
+
+    display:flex;
+
+    gap:35px;
+
+    list-style:none;
+
+}
+
+nav a{
+
+    text-decoration:none;
+
+    color:white;
+
+}
+
+.hero{
+
+    min-height:85vh;
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+    align-items:center;
+
+    text-align:center;
+
+}
+
+.hero h1{
+
+    font-family:'Poppins',sans-serif;
+
+    font-size:60px;
+
+    margin-bottom:20px;
+
+}
+
+.hero p{
+
+    font-size:20px;
+
+    color:#D1D5DB;
+
+    width:650px;
+
+    max-width:90%;
+
+}
+
+.hero-buttons{
+
+    margin-top:40px;
+
+    display:flex;
+
+    gap:20px;
+
+}
+
+.hero button{
+
+    padding:16px 35px;
+
+    border:none;
+
+    border-radius:10px;
+
+    cursor:pointer;
+
+    font-size:17px;
+
+    font-weight:600;
+
+}
+
+.hero button:first-child{
+
+    background:#2ECC71;
+
+}
+
+.hero button:last-child{
+
+    background:#F4D03F;
+
+}
+.components-page{
+
+    width:90%;
+    margin:50px auto;
+
+}
+
+.components-page h1{
+
+    text-align:center;
+    margin-bottom:10px;
+
+}
+
+.components-page p{
+
+    text-align:center;
+    color:#cbd5e1;
+    margin-bottom:30px;
+
+}
+
+.search-box{
+
+    width:100%;
+    padding:15px;
+    border:none;
+    border-radius:10px;
+    margin-bottom:40px;
+    font-size:16px;
+
+}
+
+.component-grid{
+
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:25px;
+
+}
+
+.component-card{
+
+    background:#374151;
+    border-radius:15px;
+    padding:20px;
+    text-align:center;
+    transition:.3s;
+
+}
+
+.component-card:hover{
+
+    transform:translateY(-8px);
+
+}
+
+.component-card img{
+
+    width:120px;
+    height:120px;
+    object-fit:contain;
+
+}
+
+.component-card button{
+
+    margin-top:15px;
+    width:100%;
+    padding:10px;
+    background:#2ECC71;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    font-weight:bold;
+
+}
+.find-btn{
+
+    display:block;
+
+    margin:40px auto;
+
+    padding:15px 40px;
+
+    background:#2ECC71;
+
+    color:white;
+
+    border:none;
+
+    border-radius:10px;
+
+    font-size:18px;
+
+    font-weight:600;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+}
+
+.find-btn:hover{
+
+    background:#27AE60;
+
+    transform:scale(1.05);
+
+}
+
+/* COMPONENT CHECKBOX */
+
+.component-checkbox{
+    display:none;
+}
+
+/* COMPONENT CARD */
+
+.component-card{
+
+    position:relative;
+
+    background:#2B3545;
+
+    border:2px solid transparent;
+
+    border-radius:18px;
+
+    padding:20px;
+
+    text-align:center;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+}
+
+.component-card:hover{
+
+    transform:translateY(-8px);
+
+    border-color:#2ECC71;
+
+    box-shadow:0 15px 30px rgba(46,204,113,.25);
+
+}
+
+.component-card img{
+
+    width:120px;
+
+    height:120px;
+
+    object-fit:contain;
+
+    margin-bottom:15px;
+
+}
+
+.check-icon{
+
+    position:absolute;
+
+    top:15px;
+
+    right:15px;
+
+    width:34px;
+
+    height:34px;
+
+    border-radius:50%;
+
+    background:#475569;
+
+    color:white;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    font-size:22px;
+
+    font-weight:bold;
+
+    transition:.3s;
+
+}
+
+.component-checkbox:checked + .component-card{
+
+    border:2px solid #2ECC71;
+
+    background:#23392E;
+
+}
+
+.component-checkbox:checked + .component-card .check-icon{
+
+    background:#2ECC71;
+
+}
+
+.component-checkbox:checked + .component-card .check-icon::before{
+
+    content:"✓";
+
+}
+
+.component-checkbox:not(:checked) + .component-card .check-icon::before{
+
+    content:"+";
+
+}
+
+/* FIND BUTTON */
+
+.find-btn{
+
+    display:block;
+
+    margin:40px auto;
+
+    padding:16px 45px;
+
+    border:none;
+
+    border-radius:12px;
+
+    background:#2ECC71;
+
+    color:white;
+
+    font-size:18px;
+
+    font-weight:600;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+}
+
+.find-btn:hover{
+
+    background:#28b765;
+
+    transform:scale(1.05);
+
+}

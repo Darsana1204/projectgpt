@@ -1,0 +1,147 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Arial, Helvetica, sans-serif;
+    background:linear-gradient(135deg,#0f172a,#1e293b);
+    color:white;
+}
+
+.container{
+    width:90%;
+    max-width:1200px;
+    margin:auto;
+    padding:40px 0;
+}
+
+/* ---------------- Recommended Project ---------------- */
+
+.card{
+    background:white;
+    color:#222;
+    border-radius:18px;
+    padding:35px;
+    box-shadow:0 15px 35px rgba(0,0,0,.25);
+    margin-bottom:40px;
+}
+
+.card h1{
+    color:#2563eb;
+    margin-bottom:20px;
+    font-size:34px;
+}
+
+.info{
+    display:flex;
+    flex-wrap:wrap;
+    gap:15px;
+    margin:25px 0;
+}
+
+.info span{
+    background:#eff6ff;
+    color:#2563eb;
+    padding:12px 18px;
+    border-radius:25px;
+    font-weight:bold;
+}
+
+.card h2{
+    margin-top:25px;
+    margin-bottom:10px;
+}
+
+.card p{
+    line-height:1.7;
+}
+
+/* ---------------- Buttons ---------------- */
+
+button{
+    margin-top:25px;
+    background:#2563eb;
+    color:white;
+    border:none;
+    padding:12px 24px;
+    border-radius:8px;
+    cursor:pointer;
+    font-size:16px;
+    font-weight:bold;
+    transition:.3s;
+}
+
+button:hover{
+    background:#1d4ed8;
+    transform:translateY(-2px);
+}
+
+/* ---------------- Heading ---------------- */
+
+.container > h2{
+    margin-bottom:20px;
+    font-size:34px;
+}
+
+/* ---------------- Alternative Cards ---------------- */
+
+.alternatives{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(270px,1fr));
+    gap:25px;
+}
+
+.alt-card{
+    background:white;
+    color:#222;
+    border-radius:15px;
+    padding:25px;
+    box-shadow:0 10px 25px rgba(0,0,0,.25);
+    transition:.3s;
+    display:flex;
+    flex-direction:column;
+}
+
+.alt-card:hover{
+    transform:translateY(-8px);
+    box-shadow:0 20px 40px rgba(0,0,0,.35);
+}
+
+.alt-card h3{
+    color:#2563eb;
+    margin-bottom:20px;
+    min-height:60px;
+}
+
+.alt-card p{
+    margin:8px 0;
+    line-height:1.5;
+}
+
+.alt-card form{
+    margin-top:auto;
+}
+
+.alt-card button{
+    width:100%;
+}
+
+/* ---------------- Responsive ---------------- */
+
+@media(max-width:700px){
+
+.info{
+    flex-direction:column;
+}
+
+.card h1{
+    font-size:28px;
+}
+
+.container > h2{
+    font-size:28px;
+}
+
+}
